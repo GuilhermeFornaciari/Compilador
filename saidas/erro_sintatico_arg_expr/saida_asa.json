@@ -1,0 +1,45 @@
+{
+    "main": {
+        "node_type": "FunctionNode",
+        "op": "main",
+        "line": 1,
+        "children": [
+            {
+                "node_type": "Bloco",
+                "line": 1,
+                "children": [
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "line": 3,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "a",
+                                "line": 3
+                            },
+                            {
+                                "node_type": "IntconstNode",
+                                "op": "1",
+                                "data_type": "DATA_INT",
+                                "line": 3
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "PrintNode",
+                        "op": "\"{}\"",
+                        "line": 4,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "a",
+                                "line": 4
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

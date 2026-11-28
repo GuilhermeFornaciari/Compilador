@@ -1,0 +1,11 @@
+
+================================================================================
+ANALISE SINTATICA
+================================================================================
+--- ERROS SINTATICOS ---
+Erro sintatico na linha 4: esperado RBRACKET, encontrado '+'
+Erro sintatico na linha 4: esperado SEMICOLON, encontrado '+'
+Erro sintatico na linha 4: comando invalido '+'
+Erro sintatico na linha 4: comando invalido '1'
+Erro sintatico na linha 4: comando invalido ')'
+Erro sintatico na linha 4: comando invalido ';'

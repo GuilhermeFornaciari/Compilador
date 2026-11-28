@@ -1,0 +1,15 @@
+
+================================================================================
+ANALISE SINTATICA
+================================================================================
+--- ERROS SINTATICOS ---
+Erro sintatico na linha 4: fator invalido ';'
+Erro sintatico na linha 5: esperado SEMICOLON, encontrado '3'
+Erro sintatico na linha 5: comando invalido '3'
+Erro sintatico na linha 5: comando invalido ';'
+Erro sintatico na linha 6: esperado SEMICOLON, encontrado '2'
+Erro sintatico na linha 6: comando invalido '2'
+Erro sintatico na linha 6: comando invalido ';'
+Erro sintatico na linha 7: esperado SEMICOLON, encontrado '4'
+Erro sintatico na linha 7: comando invalido '4'
+Erro sintatico na linha 7: comando invalido ';'

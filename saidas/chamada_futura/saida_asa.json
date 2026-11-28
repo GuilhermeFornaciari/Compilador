@@ -1,0 +1,95 @@
+{
+    "main": {
+        "node_type": "FunctionNode",
+        "op": "main",
+        "line": 1,
+        "children": [
+            {
+                "node_type": "Bloco",
+                "line": 1,
+                "children": [
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "data_type": "DATA_INT",
+                        "line": 3,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "a",
+                                "data_type": "DATA_INT",
+                                "line": 3
+                            },
+                            {
+                                "node_type": "CallNode",
+                                "op": "dobro",
+                                "data_type": "DATA_INT",
+                                "line": 3,
+                                "children": [
+                                    {
+                                        "node_type": "IntconstNode",
+                                        "op": "21",
+                                        "data_type": "DATA_INT",
+                                        "line": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "PrintNode",
+                        "op": "\"{}\"",
+                        "line": 4,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "a",
+                                "data_type": "DATA_INT",
+                                "line": 4
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "dobro": {
+        "node_type": "FunctionNode",
+        "op": "dobro",
+        "line": 7,
+        "children": [
+            {
+                "node_type": "Bloco",
+                "line": 7,
+                "children": [
+                    {
+                        "node_type": "ReturnNode",
+                        "line": 8,
+                        "children": [
+                            {
+                                "node_type": "AritOp",
+                                "op": "*",
+                                "data_type": "DATA_INT",
+                                "line": 8,
+                                "children": [
+                                    {
+                                        "node_type": "IdNode",
+                                        "op": "n",
+                                        "data_type": "DATA_INT",
+                                        "line": 8
+                                    },
+                                    {
+                                        "node_type": "IntconstNode",
+                                        "op": "2",
+                                        "data_type": "DATA_INT",
+                                        "line": 8
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

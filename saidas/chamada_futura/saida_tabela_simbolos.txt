@@ -1,0 +1,20 @@
+
+================================================================================
+TABELAS DE SIMBOLOS
+================================================================================
+
+Tabela de Simbolos da Funcao: main
+Tipo de retorno: DATA_VOID
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+a               | DATA_INT             | False      | -1         | []
+dobro           | DATA_INT             | False      | -1         | ["dobro(num_args=1, args=['21'])"]
+println         | DATA_VOID            | False      | -1         | []
+
+Tabela de Simbolos da Funcao: dobro
+Tipo de retorno: DATA_INT
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+n               | DATA_INT             | True       | 0          | []

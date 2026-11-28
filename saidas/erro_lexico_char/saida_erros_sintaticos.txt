@@ -1,0 +1,9 @@
+
+================================================================================
+ANALISE SINTATICA
+================================================================================
+--- ERROS SINTATICOS ---
+Erro sintatico na linha 3: fator invalido ';'
+Erro sintatico na linha 4: fator invalido ';'
+Erro sintatico na linha 6: fator invalido '}'
+Erro sintatico na linha 6: esperado SEMICOLON, encontrado '}'

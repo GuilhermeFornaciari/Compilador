@@ -1,0 +1,11 @@
+
+================================================================================
+ARVORES DE SINTAXE ABSTRATA (ASA)
+================================================================================
+
+ASA da funcao: main
+FunctionNode [main]
+└── Bloco
+    └── AssignNode [=]
+        ├── IdNode [a]
+        └── IdNode [erro]

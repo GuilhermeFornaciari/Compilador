@@ -1,0 +1,27 @@
+
+================================================================================
+ANALISE LEXICA
+================================================================================
+--- TOKENS RECONHECIDOS ---
+Token(lexema='fn', tipo='FUNCTION', n_linha=1, n_col=1)
+Token(lexema='main', tipo='MAIN', n_linha=1, n_col=4)
+Token(lexema='(', tipo='LBRACKET', n_linha=1, n_col=8)
+Token(lexema=')', tipo='RBRACKET', n_linha=1, n_col=9)
+Token(lexema='{', tipo='LBRACE', n_linha=1, n_col=11)
+Token(lexema='let', tipo='LET', n_linha=2, n_col=5)
+Token(lexema='a', tipo='ID', n_linha=2, n_col=9)
+Token(lexema=':', tipo='COLON', n_linha=2, n_col=10)
+Token(lexema='int', tipo='INT', n_linha=2, n_col=12)
+Token(lexema=';', tipo='SEMICOLON', n_linha=2, n_col=15)
+Token(lexema='let', tipo='LET', n_linha=3, n_col=5)
+Token(lexema='a', tipo='ID', n_linha=3, n_col=9)
+Token(lexema=':', tipo='COLON', n_linha=3, n_col=10)
+Token(lexema='float', tipo='FLOAT', n_linha=3, n_col=12)
+Token(lexema=';', tipo='SEMICOLON', n_linha=3, n_col=17)
+Token(lexema='a', tipo='ID', n_linha=4, n_col=5)
+Token(lexema='=', tipo='ASSIGN', n_linha=4, n_col=7)
+Token(lexema=';', tipo='SEMICOLON', n_linha=4, n_col=9)
+Token(lexema='}', tipo='RBRACE', n_linha=5, n_col=1)
+Token(lexema='', tipo='EOF', n_linha=6, n_col=1)
+
+Nenhum erro lexico.

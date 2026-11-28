@@ -2,5 +2,4 @@
 ================================================================================
 ANALISE SEMANTICA
 ================================================================================
-Analise semantica concluida sem erros.
-Analise semantica de tipos ignorada: existem erros sintaticos.
+Analise semantica de tipos e declaracoes ignorada: existem erros lexicos e sintaticos.

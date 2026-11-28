@@ -1,9 +1,13 @@
 import sys
 import os
 import json
+from pathlib import Path
 from lexer import Lexer
 from Parser import Parser
 from semantica import SemanticAnalyzer
+
+
+PASTA_SAIDAS = Path(__file__).resolve().parent.parent / "saidas"
 
 
 def tipo_str(t) -> str:
@@ -68,7 +72,8 @@ def main():
     print(f"Iniciando a compilacao do arquivo: {input_file}")
 
     base_name = os.path.splitext(os.path.basename(input_file))[0]
-    output_dir = os.path.join("../saidas", base_name)
+    # saidas/ fica ao lado de programa/, independente do diretorio de onde o main.py e chamado
+    output_dir = str(PASTA_SAIDAS / base_name)
     os.makedirs(output_dir, exist_ok=True)
 
     # FASE 1: ANALISE LEXICA
@@ -117,21 +122,23 @@ def main():
     emite(os.path.join(output_dir, "saida_tabela_simbolos.txt"), "\n".join(texto))
 
     # FASE 3: ANALISE SEMANTICA (caminhamento nas ASAs)
+    # Com erros lexicos/sintaticos a ASA pode estar incompleta; a verificacao de
+    # tipos e ignorada. Redeclaracoes (detectadas durante o parse) continuam valendo.
     erros_sem = list(parser.semantic_errors)
-    aviso_sem = None
-    if not parser.syntactic_errors:
+    ignorada = bool(erros_lexicos or parser.syntactic_errors)
+    if not ignorada:
         erros_sem += SemanticAnalyzer(parser.global_asa, parser.global_table).analyze()
-    else:
-        aviso_sem = "Analise semantica de tipos ignorada: existem erros sintaticos."
 
     texto = [secao("ANALISE SEMANTICA")]
     if erros_sem:
         texto.append("--- ERROS SEMANTICOS ---")
         texto += erros_sem
-    else:
+    elif not ignorada:
         texto.append("Analise semantica concluida sem erros.")
-    if aviso_sem:
-        texto.append(aviso_sem)
+    if ignorada:
+        origem = "lexicos e sintaticos" if (erros_lexicos and parser.syntactic_errors) \
+            else ("lexicos" if erros_lexicos else "sintaticos")
+        texto.append(f"Analise semantica de tipos e declaracoes ignorada: existem erros {origem}.")
     emite(os.path.join(output_dir, "saida_erros_semanticos.txt"), "\n".join(texto))
 
     # ASAs (apos a semantica, para ja conter o data_type de cada no)

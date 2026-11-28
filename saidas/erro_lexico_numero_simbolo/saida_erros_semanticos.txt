@@ -1,0 +1,5 @@
+
+================================================================================
+ANALISE SEMANTICA
+================================================================================
+Analise semantica de tipos e declaracoes ignorada: existem erros lexicos e sintaticos.

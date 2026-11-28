@@ -1,0 +1,63 @@
+{
+    "main": {
+        "node_type": "FunctionNode",
+        "op": "main",
+        "line": 1,
+        "children": [
+            {
+                "node_type": "Bloco",
+                "line": 1,
+                "children": [
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "line": 3,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "c",
+                                "line": 3
+                            },
+                            {
+                                "node_type": "IdNode",
+                                "op": "erro"
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "line": 4,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "c",
+                                "line": 4
+                            },
+                            {
+                                "node_type": "IdNode",
+                                "op": "erro"
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "line": 5,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "c",
+                                "line": 5
+                            },
+                            {
+                                "node_type": "IdNode",
+                                "op": "erro"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

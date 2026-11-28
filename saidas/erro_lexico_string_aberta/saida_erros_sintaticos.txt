@@ -1,0 +1,9 @@
+
+================================================================================
+ANALISE SINTATICA
+================================================================================
+--- ERROS SINTATICOS ---
+Erro sintatico na linha 3: esperado FMT_STRING, encontrado 'let'
+Erro sintatico na linha 3: esperado COMMA, encontrado 'let'
+Erro sintatico na linha 3: esperado RBRACKET, encontrado 'let'
+Erro sintatico na linha 3: esperado SEMICOLON, encontrado 'let'

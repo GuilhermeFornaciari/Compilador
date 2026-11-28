@@ -1,0 +1,7 @@
+
+================================================================================
+ANALISE SEMANTICA
+================================================================================
+--- ERROS SEMANTICOS ---
+Erro semantico na linha 3: 'a' redeclarado na funcao 'main'
+Analise semantica de tipos e declaracoes ignorada: existem erros sintaticos.

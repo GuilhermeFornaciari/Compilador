@@ -1,0 +1,31 @@
+{
+    "main": {
+        "node_type": "FunctionNode",
+        "op": "main",
+        "line": 1,
+        "children": [
+            {
+                "node_type": "Bloco",
+                "line": 1,
+                "children": [
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "line": 4,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "a",
+                                "line": 4
+                            },
+                            {
+                                "node_type": "IdNode",
+                                "op": "erro"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

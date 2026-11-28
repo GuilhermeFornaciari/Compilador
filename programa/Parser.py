@@ -32,7 +32,7 @@ class Parser:
             return token
         self.syntactic_errors.append(
             f"Erro sintatico na linha {token.n_linha}: esperado {expected_type}, "
-            f"encontrado '{token.lexema}'"
+            f"encontrado '{token.lexema or 'EOF'}'"
         )
         return token
 
@@ -78,6 +78,11 @@ class Parser:
     # ------------------------------------------------------ regras da gramatica
     # Programa -> Funcao FuncaoSeq
     def parse_program(self):
+        if self.current_token().tipo == "EOF":
+            # a gramatica exige ao menos uma funcao
+            self.syntactic_errors.append(
+                f"Erro sintatico na linha {self.current_token().n_linha}: "
+                f"programa vazio, esperado ao menos uma funcao ('fn')")
         while self.current_token().tipo != "EOF":
             if self.current_token().tipo == "FUNCTION":
                 self.parse_function()
@@ -192,6 +197,7 @@ class Parser:
         return node_block
 
     # Declaracao -> let VarList : Type ;      (sem inicializacao)
+    # VarList -> ID VarList2 ;  VarList2 -> , ID VarList2 | epsilon   (laco abaixo)
     def parse_declaration(self):
         self.consume("LET")
 
@@ -401,6 +407,9 @@ class Parser:
 
     # ------------------------------------------------------------- expressoes
     # precedencia (menor -> maior): ==, != | <, <=, >, >= | +, - | *, / | fator
+    # Cada par 'X -> Y XOpc' / 'XOpc -> Op Y XOpc | epsilon' da gramatica vira um
+    # laco (recursao a direita -> iteracao), montando a ASA associativa a esquerda.
+    # Expr -> Rel ExprOpc ;  ExprOpc -> OpIgual Rel ExprOpc | epsilon ;  OpIgual -> == | !=
     def parse_expr(self) -> AstNode:
         node = self.parse_rel()
         while self.current_token().tipo in ["EQ", "NE"]:
@@ -410,6 +419,7 @@ class Parser:
             node.line = op_token.n_linha
         return node
 
+    # Rel -> Adicao RelOpc ;  RelOpc -> OpRel Adicao RelOpc | epsilon ;  OpRel -> < | <= | > | >=
     def parse_rel(self) -> AstNode:
         node = self.parse_add()
         while self.current_token().tipo in ["LT", "LE", "GT", "GE"]:
@@ -419,6 +429,7 @@ class Parser:
             node.line = op_token.n_linha
         return node
 
+    # Adicao -> Termo AdicaoOpc ;  AdicaoOpc -> OpAdicao Termo AdicaoOpc | epsilon ;  OpAdicao -> + | -
     def parse_add(self) -> AstNode:
         node = self.parse_term()
         while self.current_token().tipo in ["PLUS", "MINUS"]:
@@ -428,6 +439,7 @@ class Parser:
             node.line = op_token.n_linha
         return node
 
+    # Termo -> Fator TermoOpc ;  TermoOpc -> OpMult Fator TermoOpc | epsilon ;  OpMult -> * | /
     def parse_term(self) -> AstNode:
         node = self.parse_factor()
         while self.current_token().tipo in ["MULT", "DIV"]:

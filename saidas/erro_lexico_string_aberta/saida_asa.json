@@ -1,0 +1,20 @@
+{
+    "main": {
+        "node_type": "FunctionNode",
+        "op": "main",
+        "line": 1,
+        "children": [
+            {
+                "node_type": "Bloco",
+                "line": 1,
+                "children": [
+                    {
+                        "node_type": "PrintNode",
+                        "op": "let",
+                        "line": 2
+                    }
+                ]
+            }
+        ]
+    }
+}

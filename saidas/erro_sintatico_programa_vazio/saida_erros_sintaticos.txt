@@ -1,0 +1,6 @@
+
+================================================================================
+ANALISE SINTATICA
+================================================================================
+--- ERROS SINTATICOS ---
+Erro sintatico na linha 2: programa vazio, esperado ao menos uma funcao ('fn')

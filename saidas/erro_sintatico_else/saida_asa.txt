@@ -1,0 +1,22 @@
+
+================================================================================
+ARVORES DE SINTAXE ABSTRATA (ASA)
+================================================================================
+
+ASA da funcao: main
+FunctionNode [main]
+└── Bloco
+    ├── AssignNode [=]
+    │   ├── IdNode [a]
+    │   └── IntconstNode [1] : DATA_INT
+    ├── IfNode
+    │   ├── RelOp [==]
+    │   │   ├── IdNode [a]
+    │   │   └── IntconstNode [1] : DATA_INT
+    │   └── Bloco
+    │       └── AssignNode [=]
+    │           ├── IdNode [a]
+    │           └── IntconstNode [2] : DATA_INT
+    └── AssignNode [=]
+        ├── IdNode [a]
+        └── IntconstNode [3] : DATA_INT

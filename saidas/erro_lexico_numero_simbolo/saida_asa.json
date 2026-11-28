@@ -1,0 +1,85 @@
+{
+    "main": {
+        "node_type": "FunctionNode",
+        "op": "main",
+        "line": 1,
+        "children": [
+            {
+                "node_type": "Bloco",
+                "line": 1,
+                "children": [
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "line": 4,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "f",
+                                "line": 4
+                            },
+                            {
+                                "node_type": "IdNode",
+                                "op": "erro"
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "line": 5,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "f",
+                                "line": 5
+                            },
+                            {
+                                "node_type": "FloatconstNode",
+                                "op": "2.5",
+                                "data_type": "DATA_FLOAT",
+                                "line": 5
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "line": 6,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "a",
+                                "line": 6
+                            },
+                            {
+                                "node_type": "IntconstNode",
+                                "op": "1",
+                                "data_type": "DATA_INT",
+                                "line": 6
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "line": 7,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "a",
+                                "line": 7
+                            },
+                            {
+                                "node_type": "IntconstNode",
+                                "op": "3",
+                                "data_type": "DATA_INT",
+                                "line": 7
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}
