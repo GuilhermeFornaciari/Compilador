@@ -1,0 +1,9 @@
+
+================================================================================
+ANALISE SEMANTICA
+================================================================================
+--- ERROS SEMANTICOS ---
+Erro semantico na linha 3 (funcao 'main'): variavel 'b' nao declarada
+Erro semantico na linha 4 (funcao 'main'): variavel 'c' nao declarada
+Erro semantico na linha 5 (funcao 'main'): variavel 'd' nao declarada
+Erro semantico na linha 6 (funcao 'main'): variavel 'e' nao declarada

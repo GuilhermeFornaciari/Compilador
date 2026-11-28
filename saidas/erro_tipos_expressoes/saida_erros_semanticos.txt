@@ -1,0 +1,10 @@
+
+================================================================================
+ANALISE SEMANTICA
+================================================================================
+--- ERROS SEMANTICOS ---
+Erro semantico na linha 9 (funcao 'main'): operandos incompativeis em '+': int e float
+Erro semantico na linha 10 (funcao 'main'): operandos incompativeis em '*': int e char
+Erro semantico na linha 11 (funcao 'main'): operandos incompativeis em '/': float e int
+Erro semantico na linha 12 (funcao 'main'): operandos incompativeis em '<': char e int
+Erro semantico na linha 13 (funcao 'main'): operandos incompativeis em '*': int e float

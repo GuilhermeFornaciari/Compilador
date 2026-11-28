@@ -1,0 +1,44 @@
+
+================================================================================
+TABELAS DE SIMBOLOS
+================================================================================
+
+Tabela de Simbolos da Funcao: soma
+Tipo de retorno: DATA_INT
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+a               | DATA_INT             | True       | 0          | []
+b               | DATA_INT             | True       | 1          | []
+r               | DATA_INT             | False      | -1         | []
+
+Tabela de Simbolos da Funcao: media
+Tipo de retorno: DATA_FLOAT
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+x               | DATA_FLOAT           | True       | 0          | []
+y               | DATA_FLOAT           | True       | 1          | []
+
+Tabela de Simbolos da Funcao: mostra
+Tipo de retorno: DATA_VOID
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+c               | DATA_CHAR            | True       | 0          | []
+println         | DATA_VOID            | False      | -1         | []
+
+Tabela de Simbolos da Funcao: main
+Tipo de retorno: DATA_VOID
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+i               | DATA_INT             | False      | -1         | []
+total           | DATA_INT             | False      | -1         | []
+f               | DATA_FLOAT           | False      | -1         | []
+c               | DATA_CHAR            | False      | -1         | []
+soma            | DATA_INT             | False      | -1         | ["soma(num_args=2, args=['total', 'i'])"]
+println         | DATA_VOID            | False      | -1         | []
+z               | DATA_INT             | False      | -1         | []
+media           | DATA_FLOAT           | False      | -1         | ["media(num_args=2, args=['f', '2.5'])"]
+mostra          | DATA_VOID            | False      | -1         | ["mostra(num_args=1, args=['c'])"]

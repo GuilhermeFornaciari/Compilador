@@ -1,0 +1,16 @@
+
+================================================================================
+ARVORES DE SINTAXE ABSTRATA (ASA)
+================================================================================
+
+ASA da funcao: dobra
+FunctionNode [dobra]
+└── Bloco
+    └── ReturnNode
+        └── AritOp [*] : DATA_INT
+            ├── IdNode [n] : DATA_INT
+            └── IntconstNode [2] : DATA_INT
+
+ASA da funcao: main
+FunctionNode [main]
+└── Bloco

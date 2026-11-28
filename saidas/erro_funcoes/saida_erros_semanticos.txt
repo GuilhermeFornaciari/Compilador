@@ -1,0 +1,9 @@
+
+================================================================================
+ANALISE SEMANTICA
+================================================================================
+--- ERROS SEMANTICOS ---
+Erro semantico na linha 11 (funcao 'main'): funcao 'naoexiste' nao definida
+Erro semantico na linha 12 (funcao 'main'): funcao 'log' nao retorna valor e foi usada em expressao
+Erro semantico na linha 13 (funcao 'main'): chamada de 'soma' com 3 argumento(s), esperado 2
+Erro semantico na linha 14 (funcao 'main'): chamada de 'log' com 2 argumento(s), esperado 1

@@ -1,0 +1,16 @@
+
+================================================================================
+ANALISE SEMANTICA
+================================================================================
+--- ERROS SEMANTICOS ---
+Erro semantico na linha 6 (funcao 'msg'): return incompativel: funcao retorna char, expressao e int
+Erro semantico na linha 10 (funcao 'vazia'): funcao sem tipo de retorno nao pode retornar valor
+Erro semantico na linha 18 (funcao 'main'): atribuicao incompativel: 'i' e int, expressao e float
+Erro semantico na linha 19 (funcao 'main'): atribuicao incompativel: 'f' e float, expressao e char
+Erro semantico na linha 20 (funcao 'main'): atribuicao incompativel: 'c' e char, expressao e int
+Erro semantico na linha 21 (funcao 'main'): atribuicao incompativel: 'k' e int, expressao e float
+Erro semantico na linha 22 (funcao 'main'): condicao do 'if' deve ser inteira (resultado de relacao), encontrado float
+Erro semantico na linha 23 (funcao 'main'): condicao do 'while' deve ser inteira (resultado de relacao), encontrado char
+Erro semantico na linha 24 (funcao 'main'): argumento 2 da chamada de 'soma': esperado int, encontrado float
+Erro semantico na linha 25 (funcao 'main'): chamada de 'soma' com 1 argumento(s), esperado 2
+Erro semantico na linha 26 (funcao 'main'): return incompativel: funcao retorna int, expressao e float

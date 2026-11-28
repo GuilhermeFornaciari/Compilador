@@ -1,0 +1,23 @@
+
+================================================================================
+TABELAS DE SIMBOLOS
+================================================================================
+
+Tabela de Simbolos da Funcao: soma
+Tipo de retorno: DATA_INT
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+x               | DATA_INT             | True       | 0          | []
+y               | DATA_INT             | True       | 1          | []
+
+Tabela de Simbolos da Funcao: main
+Tipo de retorno: DATA_VOID
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+a               | DATA_INT             | False      | -1         | []
+b               | DATA_INT             | False      | -1         | []
+c               | DATA_INT             | False      | -1         | []
+soma            | DATA_INT             | False      | -1         | ["soma(num_args=2, args=['b', 'c'])"]
+println         | DATA_VOID            | False      | -1         | []

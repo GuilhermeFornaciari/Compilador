@@ -1,0 +1,19 @@
+
+================================================================================
+TABELAS DE SIMBOLOS
+================================================================================
+
+Tabela de Simbolos da Funcao: dobra
+Tipo de retorno: DATA_INT
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+n               | DATA_INT             | True       | 0          | []
+
+Tabela de Simbolos da Funcao: main
+Tipo de retorno: DATA_VOID
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+a               | DATA_INT             | False      | -1         | []
+b               | DATA_INT             | False      | -1         | []

@@ -1,0 +1,8 @@
+
+================================================================================
+ANALISE SINTATICA
+================================================================================
+--- ERROS SINTATICOS ---
+Erro sintatico na linha 3: esperado SEMICOLON, encontrado '2'
+Erro sintatico na linha 3: comando invalido '2'
+Erro sintatico na linha 3: comando invalido ';'

@@ -1,0 +1,9 @@
+
+================================================================================
+ANALISE SEMANTICA
+================================================================================
+--- ERROS SEMANTICOS ---
+Erro semantico na linha 1: 'n' redeclarado na funcao 'dobra'
+Erro semantico na linha 7: 'a' redeclarado na funcao 'main'
+Erro semantico na linha 8: 'b' redeclarado na funcao 'main'
+Erro semantico na linha 11: funcao 'dobra' redeclarada

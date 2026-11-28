@@ -1,0 +1,20 @@
+
+================================================================================
+ARVORES DE SINTAXE ABSTRATA (ASA)
+================================================================================
+
+ASA da funcao: main
+FunctionNode [main]
+└── Bloco
+    ├── AssignNode [=] : DATA_ERROR
+    │   ├── IdNode [b] : DATA_ERROR
+    │   └── IntconstNode [2] : DATA_INT
+    ├── AssignNode [=] : DATA_ERROR
+    │   ├── IdNode [a] : DATA_INT
+    │   └── AritOp [+] : DATA_ERROR
+    │       ├── IdNode [c] : DATA_ERROR
+    │       └── IntconstNode [1] : DATA_INT
+    ├── PrintNode ["%d"]
+    │   └── IdNode [d] : DATA_ERROR
+    └── ReturnNode
+        └── IdNode [e] : DATA_ERROR

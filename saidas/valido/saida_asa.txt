@@ -1,0 +1,94 @@
+
+================================================================================
+ARVORES DE SINTAXE ABSTRATA (ASA)
+================================================================================
+
+ASA da funcao: soma
+FunctionNode [soma]
+└── Bloco
+    ├── AssignNode [=] : DATA_INT
+    │   ├── IdNode [r] : DATA_INT
+    │   └── AritOp [+] : DATA_INT
+    │       ├── IdNode [a] : DATA_INT
+    │       └── IdNode [b] : DATA_INT
+    └── ReturnNode
+        └── IdNode [r] : DATA_INT
+
+ASA da funcao: media
+FunctionNode [media]
+└── Bloco
+    └── ReturnNode
+        └── AritOp [/] : DATA_FLOAT
+            ├── AritOp [+] : DATA_FLOAT
+            │   ├── IdNode [x] : DATA_FLOAT
+            │   └── IdNode [y] : DATA_FLOAT
+            └── FloatconstNode [2.0] : DATA_FLOAT
+
+ASA da funcao: mostra
+FunctionNode [mostra]
+└── Bloco
+    └── PrintNode ["char: {}"]
+        └── IdNode [c] : DATA_CHAR
+
+ASA da funcao: main
+FunctionNode [main]
+└── Bloco
+    ├── AssignNode [=] : DATA_INT
+    │   ├── IdNode [i] : DATA_INT
+    │   └── IntconstNode [0] : DATA_INT
+    ├── AssignNode [=] : DATA_INT
+    │   ├── IdNode [total] : DATA_INT
+    │   └── IntconstNode [0] : DATA_INT
+    ├── AssignNode [=] : DATA_FLOAT
+    │   ├── IdNode [f] : DATA_FLOAT
+    │   └── FloatconstNode [1.5] : DATA_FLOAT
+    ├── AssignNode [=] : DATA_CHAR
+    │   ├── IdNode [c] : DATA_CHAR
+    │   └── CharconstNode ['a'] : DATA_CHAR
+    ├── WhileNode
+    │   ├── RelOp [<] : DATA_INT
+    │   │   ├── IdNode [i] : DATA_INT
+    │   │   └── IntconstNode [5] : DATA_INT
+    │   └── Bloco
+    │       ├── AssignNode [=] : DATA_INT
+    │       │   ├── IdNode [total] : DATA_INT
+    │       │   └── CallNode [soma] : DATA_INT
+    │       │       ├── IdNode [total] : DATA_INT
+    │       │       └── IdNode [i] : DATA_INT
+    │       └── AssignNode [=] : DATA_INT
+    │           ├── IdNode [i] : DATA_INT
+    │           └── AritOp [+] : DATA_INT
+    │               ├── IdNode [i] : DATA_INT
+    │               └── IntconstNode [1] : DATA_INT
+    ├── IfNode
+    │   ├── RelOp [>=] : DATA_INT
+    │   │   ├── IdNode [total] : DATA_INT
+    │   │   └── IntconstNode [10] : DATA_INT
+    │   ├── Bloco
+    │   │   └── PrintNode ["grande {}"]
+    │   │       └── IdNode [total] : DATA_INT
+    │   └── IfNode
+    │       ├── RelOp [==] : DATA_INT
+    │       │   ├── IdNode [total] : DATA_INT
+    │       │   └── IntconstNode [5] : DATA_INT
+    │       ├── Bloco
+    │       │   └── PrintNode ["cinco {}"]
+    │       │       └── IdNode [total] : DATA_INT
+    │       └── Bloco
+    │           └── PrintNode ["pequeno {}"]
+    │               └── IdNode [total] : DATA_INT
+    ├── Bloco
+    │   ├── AssignNode [=] : DATA_INT
+    │   │   ├── IdNode [z] : DATA_INT
+    │   │   └── IntconstNode [1] : DATA_INT
+    │   └── PrintNode ["bloco {}"]
+    │       └── IdNode [z] : DATA_INT
+    ├── AssignNode [=] : DATA_FLOAT
+    │   ├── IdNode [f] : DATA_FLOAT
+    │   └── CallNode [media] : DATA_FLOAT
+    │       ├── IdNode [f] : DATA_FLOAT
+    │       └── FloatconstNode [2.5] : DATA_FLOAT
+    ├── CallNode [mostra] : DATA_VOID
+    │   └── IdNode [c] : DATA_CHAR
+    └── PrintNode ["%f"]
+        └── IdNode [f] : DATA_FLOAT

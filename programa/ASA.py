@@ -1,11 +1,14 @@
+from typing import Optional
 from tabela_simbolos import DataTypes
 
 class AstNode:
-    def __init__(self, node_type: str, op: str = None):
+    def __init__(self, node_type: str, op: Optional[str] = None):
         self.node_type = node_type  # tipo do no ex:ifnode, aritop
         self.op = op                #Armazena o operador, nome da var ou valor literal
-        self.data_type = None       #sera preenchido na analise semantica
-        self.children = []          #lista dos nos filhos
+        self.data_type: Optional[DataTypes] = None  #sera preenchido na analise semantica
+        self.line: Optional[int] = None
+        self.tok_index: Optional[int] = None  #indice do token (uso antes da declaracao)
+        self.children: list['AstNode'] = []  #lista dos nos filhos
     
     @property
     def num_children(self):

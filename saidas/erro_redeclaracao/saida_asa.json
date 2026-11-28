@@ -1,0 +1,52 @@
+{
+    "dobra": {
+        "node_type": "FunctionNode",
+        "op": "dobra",
+        "line": 1,
+        "children": [
+            {
+                "node_type": "Bloco",
+                "line": 1,
+                "children": [
+                    {
+                        "node_type": "ReturnNode",
+                        "line": 2,
+                        "children": [
+                            {
+                                "node_type": "AritOp",
+                                "op": "*",
+                                "data_type": "DATA_INT",
+                                "line": 2,
+                                "children": [
+                                    {
+                                        "node_type": "IdNode",
+                                        "op": "n",
+                                        "data_type": "DATA_INT",
+                                        "line": 2
+                                    },
+                                    {
+                                        "node_type": "IntconstNode",
+                                        "op": "2",
+                                        "data_type": "DATA_INT",
+                                        "line": 2
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "main": {
+        "node_type": "FunctionNode",
+        "op": "main",
+        "line": 5,
+        "children": [
+            {
+                "node_type": "Bloco",
+                "line": 5
+            }
+        ]
+    }
+}

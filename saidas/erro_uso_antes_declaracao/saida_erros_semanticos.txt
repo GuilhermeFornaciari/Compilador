@@ -1,0 +1,6 @@
+
+================================================================================
+ANALISE SEMANTICA
+================================================================================
+--- ERROS SEMANTICOS ---
+Erro semantico na linha 3 (funcao 'main'): variavel 'b' usada antes de ser declarada

@@ -1,0 +1,30 @@
+
+================================================================================
+TABELAS DE SIMBOLOS
+================================================================================
+
+Tabela de Simbolos da Funcao: soma
+Tipo de retorno: DATA_INT
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+a               | DATA_INT             | True       | 0          | []
+b               | DATA_INT             | True       | 1          | []
+
+Tabela de Simbolos da Funcao: log
+Tipo de retorno: DATA_VOID
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+x               | DATA_INT             | True       | 0          | []
+println         | DATA_VOID            | False      | -1         | []
+
+Tabela de Simbolos da Funcao: main
+Tipo de retorno: DATA_INT
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+r               | DATA_INT             | False      | -1         | []
+naoexiste       | DATA_ERROR           | False      | -1         | ["naoexiste(num_args=1, args=['1'])"]
+log             | DATA_VOID            | False      | -1         | ["log(num_args=1, args=['5'])", "log(num_args=2, args=['1', '2'])"]
+soma            | DATA_INT             | False      | -1         | ["soma(num_args=3, args=['1', '2', '3'])"]

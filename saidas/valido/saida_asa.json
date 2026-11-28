@@ -1,0 +1,542 @@
+{
+    "soma": {
+        "node_type": "FunctionNode",
+        "op": "soma",
+        "line": 1,
+        "children": [
+            {
+                "node_type": "Bloco",
+                "line": 1,
+                "children": [
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "data_type": "DATA_INT",
+                        "line": 3,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "r",
+                                "data_type": "DATA_INT",
+                                "line": 3
+                            },
+                            {
+                                "node_type": "AritOp",
+                                "op": "+",
+                                "data_type": "DATA_INT",
+                                "line": 3,
+                                "children": [
+                                    {
+                                        "node_type": "IdNode",
+                                        "op": "a",
+                                        "data_type": "DATA_INT",
+                                        "line": 3
+                                    },
+                                    {
+                                        "node_type": "IdNode",
+                                        "op": "b",
+                                        "data_type": "DATA_INT",
+                                        "line": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "ReturnNode",
+                        "line": 4,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "r",
+                                "data_type": "DATA_INT",
+                                "line": 4
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "media": {
+        "node_type": "FunctionNode",
+        "op": "media",
+        "line": 7,
+        "children": [
+            {
+                "node_type": "Bloco",
+                "line": 7,
+                "children": [
+                    {
+                        "node_type": "ReturnNode",
+                        "line": 8,
+                        "children": [
+                            {
+                                "node_type": "AritOp",
+                                "op": "/",
+                                "data_type": "DATA_FLOAT",
+                                "line": 8,
+                                "children": [
+                                    {
+                                        "node_type": "AritOp",
+                                        "op": "+",
+                                        "data_type": "DATA_FLOAT",
+                                        "line": 8,
+                                        "children": [
+                                            {
+                                                "node_type": "IdNode",
+                                                "op": "x",
+                                                "data_type": "DATA_FLOAT",
+                                                "line": 8
+                                            },
+                                            {
+                                                "node_type": "IdNode",
+                                                "op": "y",
+                                                "data_type": "DATA_FLOAT",
+                                                "line": 8
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "node_type": "FloatconstNode",
+                                        "op": "2.0",
+                                        "data_type": "DATA_FLOAT",
+                                        "line": 8
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "mostra": {
+        "node_type": "FunctionNode",
+        "op": "mostra",
+        "line": 11,
+        "children": [
+            {
+                "node_type": "Bloco",
+                "line": 11,
+                "children": [
+                    {
+                        "node_type": "PrintNode",
+                        "op": "\"char: {}\"",
+                        "line": 12,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "c",
+                                "data_type": "DATA_CHAR",
+                                "line": 12
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "main": {
+        "node_type": "FunctionNode",
+        "op": "main",
+        "line": 15,
+        "children": [
+            {
+                "node_type": "Bloco",
+                "line": 15,
+                "children": [
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "data_type": "DATA_INT",
+                        "line": 19,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "i",
+                                "data_type": "DATA_INT",
+                                "line": 19
+                            },
+                            {
+                                "node_type": "IntconstNode",
+                                "op": "0",
+                                "data_type": "DATA_INT",
+                                "line": 19
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "data_type": "DATA_INT",
+                        "line": 20,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "total",
+                                "data_type": "DATA_INT",
+                                "line": 20
+                            },
+                            {
+                                "node_type": "IntconstNode",
+                                "op": "0",
+                                "data_type": "DATA_INT",
+                                "line": 20
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "data_type": "DATA_FLOAT",
+                        "line": 21,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "f",
+                                "data_type": "DATA_FLOAT",
+                                "line": 21
+                            },
+                            {
+                                "node_type": "FloatconstNode",
+                                "op": "1.5",
+                                "data_type": "DATA_FLOAT",
+                                "line": 21
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "data_type": "DATA_CHAR",
+                        "line": 22,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "c",
+                                "data_type": "DATA_CHAR",
+                                "line": 22
+                            },
+                            {
+                                "node_type": "CharconstNode",
+                                "op": "'a'",
+                                "data_type": "DATA_CHAR",
+                                "line": 22
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "WhileNode",
+                        "line": 24,
+                        "children": [
+                            {
+                                "node_type": "RelOp",
+                                "op": "<",
+                                "data_type": "DATA_INT",
+                                "line": 24,
+                                "children": [
+                                    {
+                                        "node_type": "IdNode",
+                                        "op": "i",
+                                        "data_type": "DATA_INT",
+                                        "line": 24
+                                    },
+                                    {
+                                        "node_type": "IntconstNode",
+                                        "op": "5",
+                                        "data_type": "DATA_INT",
+                                        "line": 24
+                                    }
+                                ]
+                            },
+                            {
+                                "node_type": "Bloco",
+                                "line": 24,
+                                "children": [
+                                    {
+                                        "node_type": "AssignNode",
+                                        "op": "=",
+                                        "data_type": "DATA_INT",
+                                        "line": 25,
+                                        "children": [
+                                            {
+                                                "node_type": "IdNode",
+                                                "op": "total",
+                                                "data_type": "DATA_INT",
+                                                "line": 25
+                                            },
+                                            {
+                                                "node_type": "CallNode",
+                                                "op": "soma",
+                                                "data_type": "DATA_INT",
+                                                "line": 25,
+                                                "children": [
+                                                    {
+                                                        "node_type": "IdNode",
+                                                        "op": "total",
+                                                        "data_type": "DATA_INT",
+                                                        "line": 25
+                                                    },
+                                                    {
+                                                        "node_type": "IdNode",
+                                                        "op": "i",
+                                                        "data_type": "DATA_INT",
+                                                        "line": 25
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "node_type": "AssignNode",
+                                        "op": "=",
+                                        "data_type": "DATA_INT",
+                                        "line": 26,
+                                        "children": [
+                                            {
+                                                "node_type": "IdNode",
+                                                "op": "i",
+                                                "data_type": "DATA_INT",
+                                                "line": 26
+                                            },
+                                            {
+                                                "node_type": "AritOp",
+                                                "op": "+",
+                                                "data_type": "DATA_INT",
+                                                "line": 26,
+                                                "children": [
+                                                    {
+                                                        "node_type": "IdNode",
+                                                        "op": "i",
+                                                        "data_type": "DATA_INT",
+                                                        "line": 26
+                                                    },
+                                                    {
+                                                        "node_type": "IntconstNode",
+                                                        "op": "1",
+                                                        "data_type": "DATA_INT",
+                                                        "line": 26
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "IfNode",
+                        "line": 29,
+                        "children": [
+                            {
+                                "node_type": "RelOp",
+                                "op": ">=",
+                                "data_type": "DATA_INT",
+                                "line": 29,
+                                "children": [
+                                    {
+                                        "node_type": "IdNode",
+                                        "op": "total",
+                                        "data_type": "DATA_INT",
+                                        "line": 29
+                                    },
+                                    {
+                                        "node_type": "IntconstNode",
+                                        "op": "10",
+                                        "data_type": "DATA_INT",
+                                        "line": 29
+                                    }
+                                ]
+                            },
+                            {
+                                "node_type": "Bloco",
+                                "line": 29,
+                                "children": [
+                                    {
+                                        "node_type": "PrintNode",
+                                        "op": "\"grande {}\"",
+                                        "line": 30,
+                                        "children": [
+                                            {
+                                                "node_type": "IdNode",
+                                                "op": "total",
+                                                "data_type": "DATA_INT",
+                                                "line": 30
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "node_type": "IfNode",
+                                "line": 31,
+                                "children": [
+                                    {
+                                        "node_type": "RelOp",
+                                        "op": "==",
+                                        "data_type": "DATA_INT",
+                                        "line": 31,
+                                        "children": [
+                                            {
+                                                "node_type": "IdNode",
+                                                "op": "total",
+                                                "data_type": "DATA_INT",
+                                                "line": 31
+                                            },
+                                            {
+                                                "node_type": "IntconstNode",
+                                                "op": "5",
+                                                "data_type": "DATA_INT",
+                                                "line": 31
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "node_type": "Bloco",
+                                        "line": 31,
+                                        "children": [
+                                            {
+                                                "node_type": "PrintNode",
+                                                "op": "\"cinco {}\"",
+                                                "line": 32,
+                                                "children": [
+                                                    {
+                                                        "node_type": "IdNode",
+                                                        "op": "total",
+                                                        "data_type": "DATA_INT",
+                                                        "line": 32
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "node_type": "Bloco",
+                                        "line": 33,
+                                        "children": [
+                                            {
+                                                "node_type": "PrintNode",
+                                                "op": "\"pequeno {}\"",
+                                                "line": 34,
+                                                "children": [
+                                                    {
+                                                        "node_type": "IdNode",
+                                                        "op": "total",
+                                                        "data_type": "DATA_INT",
+                                                        "line": 34
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "Bloco",
+                        "line": 37,
+                        "children": [
+                            {
+                                "node_type": "AssignNode",
+                                "op": "=",
+                                "data_type": "DATA_INT",
+                                "line": 39,
+                                "children": [
+                                    {
+                                        "node_type": "IdNode",
+                                        "op": "z",
+                                        "data_type": "DATA_INT",
+                                        "line": 39
+                                    },
+                                    {
+                                        "node_type": "IntconstNode",
+                                        "op": "1",
+                                        "data_type": "DATA_INT",
+                                        "line": 39
+                                    }
+                                ]
+                            },
+                            {
+                                "node_type": "PrintNode",
+                                "op": "\"bloco {}\"",
+                                "line": 40,
+                                "children": [
+                                    {
+                                        "node_type": "IdNode",
+                                        "op": "z",
+                                        "data_type": "DATA_INT",
+                                        "line": 40
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "data_type": "DATA_FLOAT",
+                        "line": 43,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "f",
+                                "data_type": "DATA_FLOAT",
+                                "line": 43
+                            },
+                            {
+                                "node_type": "CallNode",
+                                "op": "media",
+                                "data_type": "DATA_FLOAT",
+                                "line": 43,
+                                "children": [
+                                    {
+                                        "node_type": "IdNode",
+                                        "op": "f",
+                                        "data_type": "DATA_FLOAT",
+                                        "line": 43
+                                    },
+                                    {
+                                        "node_type": "FloatconstNode",
+                                        "op": "2.5",
+                                        "data_type": "DATA_FLOAT",
+                                        "line": 43
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "CallNode",
+                        "op": "mostra",
+                        "data_type": "DATA_VOID",
+                        "line": 44,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "c",
+                                "data_type": "DATA_CHAR",
+                                "line": 44
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "PrintNode",
+                        "op": "\"%f\"",
+                        "line": 45,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "f",
+                                "data_type": "DATA_FLOAT",
+                                "line": 45
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,46 @@
+
+================================================================================
+ARVORES DE SINTAXE ABSTRATA (ASA)
+================================================================================
+
+ASA da funcao: main
+FunctionNode [main]
+└── Bloco
+    ├── AssignNode [=] : DATA_INT
+    │   ├── IdNode [i] : DATA_INT
+    │   └── IntconstNode [1] : DATA_INT
+    ├── AssignNode [=] : DATA_FLOAT
+    │   ├── IdNode [f] : DATA_FLOAT
+    │   └── FloatconstNode [2.0] : DATA_FLOAT
+    ├── AssignNode [=] : DATA_CHAR
+    │   ├── IdNode [c] : DATA_CHAR
+    │   └── CharconstNode ['x'] : DATA_CHAR
+    ├── AssignNode [=] : DATA_ERROR
+    │   ├── IdNode [r] : DATA_INT
+    │   └── AritOp [+] : DATA_ERROR
+    │       ├── IdNode [i] : DATA_INT
+    │       └── IdNode [f] : DATA_FLOAT
+    ├── AssignNode [=] : DATA_ERROR
+    │   ├── IdNode [r] : DATA_INT
+    │   └── AritOp [*] : DATA_ERROR
+    │       ├── IdNode [i] : DATA_INT
+    │       └── IdNode [c] : DATA_CHAR
+    ├── AssignNode [=] : DATA_ERROR
+    │   ├── IdNode [f] : DATA_FLOAT
+    │   └── AritOp [/] : DATA_ERROR
+    │       ├── IdNode [f] : DATA_FLOAT
+    │       └── IdNode [i] : DATA_INT
+    ├── AssignNode [=] : DATA_ERROR
+    │   ├── IdNode [r] : DATA_INT
+    │   └── RelOp [<] : DATA_ERROR
+    │       ├── IdNode [c] : DATA_CHAR
+    │       └── IdNode [i] : DATA_INT
+    └── AssignNode [=] : DATA_ERROR
+        ├── IdNode [r] : DATA_INT
+        └── AritOp [*] : DATA_ERROR
+            ├── AritOp [+] : DATA_INT
+            │   ├── IdNode [i] : DATA_INT
+            │   └── IntconstNode [1] : DATA_INT
+            └── AritOp [-] : DATA_FLOAT
+                ├── IdNode [f] : DATA_FLOAT
+                └── FloatconstNode [2.0] : DATA_FLOAT

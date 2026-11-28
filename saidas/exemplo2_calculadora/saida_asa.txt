@@ -1,0 +1,68 @@
+
+================================================================================
+ARVORES DE SINTAXE ABSTRATA (ASA)
+================================================================================
+
+ASA da funcao: calculadora
+FunctionNode [calculadora]
+└── Bloco
+    ├── IfNode
+    │   ├── RelOp [==] : DATA_INT
+    │   │   ├── IdNode [op] : DATA_CHAR
+    │   │   └── CharconstNode ['+'] : DATA_CHAR
+    │   ├── Bloco
+    │   │   └── ReturnNode
+    │   │       └── AritOp [+] : DATA_FLOAT
+    │   │           ├── IdNode [x] : DATA_FLOAT
+    │   │           └── IdNode [y] : DATA_FLOAT
+    │   └── IfNode
+    │       ├── RelOp [==] : DATA_INT
+    │       │   ├── IdNode [op] : DATA_CHAR
+    │       │   └── CharconstNode ['-'] : DATA_CHAR
+    │       ├── Bloco
+    │       │   └── ReturnNode
+    │       │       └── AritOp [-] : DATA_FLOAT
+    │       │           ├── IdNode [x] : DATA_FLOAT
+    │       │           └── IdNode [y] : DATA_FLOAT
+    │       └── IfNode
+    │           ├── RelOp [==] : DATA_INT
+    │           │   ├── IdNode [op] : DATA_CHAR
+    │           │   └── CharconstNode ['*'] : DATA_CHAR
+    │           ├── Bloco
+    │           │   └── ReturnNode
+    │           │       └── AritOp [*] : DATA_FLOAT
+    │           │           ├── IdNode [x] : DATA_FLOAT
+    │           │           └── IdNode [y] : DATA_FLOAT
+    │           └── IfNode
+    │               ├── RelOp [==] : DATA_INT
+    │               │   ├── IdNode [op] : DATA_CHAR
+    │               │   └── CharconstNode ['/'] : DATA_CHAR
+    │               └── Bloco
+    │                   ├── IfNode
+    │                   │   ├── RelOp [==] : DATA_INT
+    │                   │   │   ├── IdNode [y] : DATA_FLOAT
+    │                   │   │   └── FloatconstNode [0.0] : DATA_FLOAT
+    │                   │   └── Bloco
+    │                   │       └── ReturnNode
+    │                   │           └── FloatconstNode [0.0] : DATA_FLOAT
+    │                   └── ReturnNode
+    │                       └── AritOp [/] : DATA_FLOAT
+    │                           ├── IdNode [x] : DATA_FLOAT
+    │                           └── IdNode [y] : DATA_FLOAT
+    └── ReturnNode
+        └── FloatconstNode [0.0] : DATA_FLOAT
+
+ASA da funcao: main
+FunctionNode [main]
+└── Bloco
+    ├── AssignNode [=] : DATA_FLOAT
+    │   ├── IdNode [a] : DATA_FLOAT
+    │   └── FloatconstNode [1.8] : DATA_FLOAT
+    ├── AssignNode [=] : DATA_FLOAT
+    │   ├── IdNode [b] : DATA_FLOAT
+    │   └── FloatconstNode [7.2] : DATA_FLOAT
+    └── PrintNode ["%f"]
+        └── CallNode [calculadora] : DATA_FLOAT
+            ├── CharconstNode ['*'] : DATA_CHAR
+            ├── IdNode [a] : DATA_FLOAT
+            └── IdNode [b] : DATA_FLOAT

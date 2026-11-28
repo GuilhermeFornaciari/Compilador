@@ -1,0 +1,23 @@
+
+================================================================================
+TABELAS DE SIMBOLOS
+================================================================================
+
+Tabela de Simbolos da Funcao: calculadora
+Tipo de retorno: DATA_FLOAT
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+op              | DATA_CHAR            | True       | 0          | []
+x               | DATA_FLOAT           | True       | 1          | []
+y               | DATA_FLOAT           | True       | 2          | []
+
+Tabela de Simbolos da Funcao: main
+Tipo de retorno: DATA_VOID
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+a               | DATA_FLOAT           | False      | -1         | []
+b               | DATA_FLOAT           | False      | -1         | []
+calculadora     | DATA_FLOAT           | False      | -1         | ['calculadora(num_args=3, args=["\'*\'", \'a\', \'b\'])']
+println         | DATA_VOID            | False      | -1         | []

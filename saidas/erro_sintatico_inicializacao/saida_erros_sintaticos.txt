@@ -1,0 +1,7 @@
+
+================================================================================
+ANALISE SINTATICA
+================================================================================
+--- ERROS SINTATICOS ---
+Erro sintatico na linha 2: esperado SEMICOLON, encontrado '='
+Erro sintatico na linha 3: fator invalido ';'

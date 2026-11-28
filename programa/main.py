@@ -3,24 +3,60 @@ import os
 import json
 from lexer import Lexer
 from Parser import Parser
+from semantica import SemanticAnalyzer
+
+
+def tipo_str(t) -> str:
+    return t.name if hasattr(t, "name") else str(t)
+
 
 def ast_to_dict(node):
     if node is None:
         return None
-    
-    result = {
-        "node_type": node.node_type,
-    }
-    
+
+    result = {"node_type": node.node_type}
     if node.op:
         result["op"] = node.op
     if node.data_type:
-        result["data_type"] = str(node.data_type.name) if hasattr(node.data_type, 'name') else str(node.data_type)
-        
-    if hasattr(node, 'children') and node.children:
+        result["data_type"] = tipo_str(node.data_type)
+    if getattr(node, "line", None) is not None:
+        result["line"] = node.line
+    if hasattr(node, "children") and node.children:
         result["children"] = [ast_to_dict(c) for c in node.children]
-        
     return result
+
+
+def ast_to_tree(node, prefixo: str = "", ultimo: bool = True, raiz: bool = True) -> str:
+    """Arvore indentada: mostra quem e filho de quem."""
+    rotulo = node.node_type
+    if node.op:
+        rotulo += f" [{node.op}]"
+    if node.data_type:
+        rotulo += f" : {tipo_str(node.data_type)}"
+
+    if raiz:
+        linhas = [rotulo]
+        novo_prefixo = ""
+    else:
+        linhas = [prefixo + ("└── " if ultimo else "├── ") + rotulo]
+        novo_prefixo = prefixo + ("    " if ultimo else "│   ")
+
+    for i, filho in enumerate(node.children):
+        linhas.append(ast_to_tree(filho, novo_prefixo, i == len(node.children) - 1, False))
+    return "\n".join(linhas)
+
+
+def secao(titulo: str) -> str:
+    barra = "=" * 80
+    return f"\n{barra}\n{titulo}\n{barra}"
+
+
+def emite(caminho: str, texto: str):
+    """Grava o texto no arquivo de saida e tambem o imprime na tela."""
+    with open(caminho, "w", encoding="utf-8") as f:
+        f.write(texto if texto.endswith("\n") else texto + "\n")
+    print(texto)
+
 
 def main():
     if len(sys.argv) < 2:
@@ -29,86 +65,91 @@ def main():
         return 1
 
     input_file = sys.argv[1]
-    print(f"Iniciando a compilacao do arquivo: {input_file}...\n")
-    
+    print(f"Iniciando a compilacao do arquivo: {input_file}")
+
     base_name = os.path.splitext(os.path.basename(input_file))[0]
-    
     output_dir = os.path.join("../saidas", base_name)
-    
     os.makedirs(output_dir, exist_ok=True)
-    
+
     # FASE 1: ANALISE LEXICA
     try:
         lexer = Lexer.from_file(input_file)
     except FileNotFoundError:
         print(f"Erro: O arquivo '{input_file}' nao foi encontrado.")
         return 1
-        
+
     tokens, erros_lexicos = lexer.tokenize()
 
-    # Saida: Tokens e Erros Lexicos
-    lexica_path = os.path.join(output_dir, "saida_lexica.txt")
-    with open(lexica_path, "w", encoding="utf-8") as f:
-        f.write("--- TOKENS RECONHECIDOS ---\n")
-        for t in tokens:
-            f.write(str(t) + "\n")
-        
-        if erros_lexicos:
-            f.write("\n--- ERROS LEXICOS ---\n")
-            for erro in erros_lexicos:
-                f.write(erro + "\n")
+    texto = [secao("ANALISE LEXICA"), "--- TOKENS RECONHECIDOS ---"]
+    texto += [str(t) for t in tokens]
+    if erros_lexicos:
+        texto += ["", "--- ERROS LEXICOS ---"] + erros_lexicos
+    else:
+        texto += ["", "Nenhum erro lexico."]
+    emite(os.path.join(output_dir, "saida_lexica.txt"), "\n".join(texto))
 
-    print(f"Analise Lexica concluida (verifique {lexica_path}).")
-
-
-    # FASE 2: ANALISE SINTATICA E TABELAS
+    # FASE 2: ANALISE SINTATICA, TABELAS E ASAs
     parser = Parser(tokens)
     parser.parse_program()
 
-    # SAIDA OBRIGATORIA 1: Arquivo de Erros Sintaticos
-    sintatico_path = os.path.join(output_dir, "saida_erros_sintaticos.txt")
-    with open(sintatico_path, "w", encoding="utf-8") as f:
-        if parser.syntactic_errors:
-            f.write("--- ERROS SINTATICOS ---\n")
-            for erro in parser.syntactic_errors:
-                f.write(erro + "\n")
-        else:
-            f.write("Analise sintatica concluida sem erros.\n")
-            
-    print(f"Analise Sintatica concluida (verifique {sintatico_path}).")
+    texto = [secao("ANALISE SINTATICA")]
+    if parser.syntactic_errors:
+        texto.append("--- ERROS SINTATICOS ---")
+        texto += parser.syntactic_errors
+    else:
+        texto.append("Analise sintatica concluida sem erros.")
+    emite(os.path.join(output_dir, "saida_erros_sintaticos.txt"), "\n".join(texto))
 
-    # SAIDA OBRIGATORIA 2: Tabelas de Simbolos por Escopo
-    tabela_path = os.path.join(output_dir, "saida_tabela_simbolos.txt")
-    with open(tabela_path, "w", encoding="utf-8") as f:
-        for func_name, tabela in parser.global_table.items():
-            f.write(f"\n================================================================================\n")
-            f.write(f"Tabela de Simbolos da Funcao: {func_name}\n")
-            
-            tipo_retorno = tabela.ret_type.name if hasattr(tabela.ret_type, 'name') else str(tabela.ret_type)
-            f.write(f"Tipo de retorno: {tipo_retorno}\n")
-            f.write(f"================================================================================\n")
-            f.write(f"{'NOME':<15} | {'TIPO (DataTypes)':<20} | {'EH PARAM?':<10} | {'POSICAO':<10} | {'CHAMADAS DE FUNCAO'}\n")
-            f.write("-" * 80 + "\n")
-            
-            for sym_name, record in tabela.symbols.items():
-                chamadas = [c.name for c in record.call_refs]
-                tipo_str = record.datatype.name if hasattr(record.datatype, 'name') else str(record.datatype)
-                
-                f.write(f"{record.name:<15} | {tipo_str:<20} | {str(record.is_param):<10} | {record.pos_param:<10} | {chamadas}\n")
+    # TABELAS DE SIMBOLOS (uma por funcao)
+    texto = [secao("TABELAS DE SIMBOLOS")]
+    for func_name, tabela in parser.global_table.items():
+        texto.append(f"\nTabela de Simbolos da Funcao: {func_name}")
+        texto.append(f"Tipo de retorno: {tipo_str(tabela.ret_type)}")
+        texto.append("-" * 80)
+        texto.append(f"{'NOME':<15} | {'TIPO (DataTypes)':<20} | {'EH PARAM?':<10} | "
+                     f"{'POSICAO':<10} | CHAMADAS DE FUNCAO")
+        texto.append("-" * 80)
+        for record in tabela.symbols.values():
+            chamadas = [f"{c.name}(num_args={c.num_args}, args={c.args})"
+                        for c in record.call_refs]
+            texto.append(f"{record.name:<15} | {tipo_str(record.datatype):<20} | "
+                         f"{str(record.is_param):<10} | {record.pos_param:<10} | {chamadas}")
+    emite(os.path.join(output_dir, "saida_tabela_simbolos.txt"), "\n".join(texto))
 
-    print(f"Tabela de Simbolos gerada (verifique {tabela_path}).")
+    # FASE 3: ANALISE SEMANTICA (caminhamento nas ASAs)
+    erros_sem = list(parser.semantic_errors)
+    aviso_sem = None
+    if not parser.syntactic_errors:
+        erros_sem += SemanticAnalyzer(parser.global_asa, parser.global_table).analyze()
+    else:
+        aviso_sem = "Analise semantica de tipos ignorada: existem erros sintaticos."
 
-    # SAIDA OBRIGATORIA 3: Visualizacao da Arvore de Sintaxe Abstrata (ASA) em JSON
-    asa_dict = {}
+    texto = [secao("ANALISE SEMANTICA")]
+    if erros_sem:
+        texto.append("--- ERROS SEMANTICOS ---")
+        texto += erros_sem
+    else:
+        texto.append("Analise semantica concluida sem erros.")
+    if aviso_sem:
+        texto.append(aviso_sem)
+    emite(os.path.join(output_dir, "saida_erros_semanticos.txt"), "\n".join(texto))
+
+    # ASAs (apos a semantica, para ja conter o data_type de cada no)
+    texto = [secao("ARVORES DE SINTAXE ABSTRATA (ASA)")]
     for func_name, ast_node in parser.global_asa.items():
-        asa_dict[func_name] = ast_to_dict(ast_node)
+        texto.append(f"\nASA da funcao: {func_name}")
+        texto.append(ast_to_tree(ast_node))
+    print("\n".join(texto))
 
-    asa_path = os.path.join(output_dir, "saida_asa.json")
-    with open(asa_path, "w", encoding="utf-8") as f:
+    asa_dict = {name: ast_to_dict(node) for name, node in parser.global_asa.items()}
+    with open(os.path.join(output_dir, "saida_asa.json"), "w", encoding="utf-8") as f:
         json.dump(asa_dict, f, indent=4, ensure_ascii=False)
-        
-    print(f"ASA exportada em formato hierarquico (verifique {asa_path}).\n")
+    with open(os.path.join(output_dir, "saida_asa.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(texto) + "\n")
+
+    print(f"\nSaidas tambem gravadas em: {output_dir}")
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())

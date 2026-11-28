@@ -1,0 +1,389 @@
+{
+    "calculadora": {
+        "node_type": "FunctionNode",
+        "op": "calculadora",
+        "line": 1,
+        "children": [
+            {
+                "node_type": "Bloco",
+                "line": 1,
+                "children": [
+                    {
+                        "node_type": "IfNode",
+                        "line": 2,
+                        "children": [
+                            {
+                                "node_type": "RelOp",
+                                "op": "==",
+                                "data_type": "DATA_INT",
+                                "line": 2,
+                                "children": [
+                                    {
+                                        "node_type": "IdNode",
+                                        "op": "op",
+                                        "data_type": "DATA_CHAR",
+                                        "line": 2
+                                    },
+                                    {
+                                        "node_type": "CharconstNode",
+                                        "op": "'+'",
+                                        "data_type": "DATA_CHAR",
+                                        "line": 2
+                                    }
+                                ]
+                            },
+                            {
+                                "node_type": "Bloco",
+                                "line": 2,
+                                "children": [
+                                    {
+                                        "node_type": "ReturnNode",
+                                        "line": 3,
+                                        "children": [
+                                            {
+                                                "node_type": "AritOp",
+                                                "op": "+",
+                                                "data_type": "DATA_FLOAT",
+                                                "line": 3,
+                                                "children": [
+                                                    {
+                                                        "node_type": "IdNode",
+                                                        "op": "x",
+                                                        "data_type": "DATA_FLOAT",
+                                                        "line": 3
+                                                    },
+                                                    {
+                                                        "node_type": "IdNode",
+                                                        "op": "y",
+                                                        "data_type": "DATA_FLOAT",
+                                                        "line": 3
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "node_type": "IfNode",
+                                "line": 5,
+                                "children": [
+                                    {
+                                        "node_type": "RelOp",
+                                        "op": "==",
+                                        "data_type": "DATA_INT",
+                                        "line": 5,
+                                        "children": [
+                                            {
+                                                "node_type": "IdNode",
+                                                "op": "op",
+                                                "data_type": "DATA_CHAR",
+                                                "line": 5
+                                            },
+                                            {
+                                                "node_type": "CharconstNode",
+                                                "op": "'-'",
+                                                "data_type": "DATA_CHAR",
+                                                "line": 5
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "node_type": "Bloco",
+                                        "line": 5,
+                                        "children": [
+                                            {
+                                                "node_type": "ReturnNode",
+                                                "line": 6,
+                                                "children": [
+                                                    {
+                                                        "node_type": "AritOp",
+                                                        "op": "-",
+                                                        "data_type": "DATA_FLOAT",
+                                                        "line": 6,
+                                                        "children": [
+                                                            {
+                                                                "node_type": "IdNode",
+                                                                "op": "x",
+                                                                "data_type": "DATA_FLOAT",
+                                                                "line": 6
+                                                            },
+                                                            {
+                                                                "node_type": "IdNode",
+                                                                "op": "y",
+                                                                "data_type": "DATA_FLOAT",
+                                                                "line": 6
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "node_type": "IfNode",
+                                        "line": 8,
+                                        "children": [
+                                            {
+                                                "node_type": "RelOp",
+                                                "op": "==",
+                                                "data_type": "DATA_INT",
+                                                "line": 8,
+                                                "children": [
+                                                    {
+                                                        "node_type": "IdNode",
+                                                        "op": "op",
+                                                        "data_type": "DATA_CHAR",
+                                                        "line": 8
+                                                    },
+                                                    {
+                                                        "node_type": "CharconstNode",
+                                                        "op": "'*'",
+                                                        "data_type": "DATA_CHAR",
+                                                        "line": 8
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "node_type": "Bloco",
+                                                "line": 8,
+                                                "children": [
+                                                    {
+                                                        "node_type": "ReturnNode",
+                                                        "line": 9,
+                                                        "children": [
+                                                            {
+                                                                "node_type": "AritOp",
+                                                                "op": "*",
+                                                                "data_type": "DATA_FLOAT",
+                                                                "line": 9,
+                                                                "children": [
+                                                                    {
+                                                                        "node_type": "IdNode",
+                                                                        "op": "x",
+                                                                        "data_type": "DATA_FLOAT",
+                                                                        "line": 9
+                                                                    },
+                                                                    {
+                                                                        "node_type": "IdNode",
+                                                                        "op": "y",
+                                                                        "data_type": "DATA_FLOAT",
+                                                                        "line": 9
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "node_type": "IfNode",
+                                                "line": 11,
+                                                "children": [
+                                                    {
+                                                        "node_type": "RelOp",
+                                                        "op": "==",
+                                                        "data_type": "DATA_INT",
+                                                        "line": 11,
+                                                        "children": [
+                                                            {
+                                                                "node_type": "IdNode",
+                                                                "op": "op",
+                                                                "data_type": "DATA_CHAR",
+                                                                "line": 11
+                                                            },
+                                                            {
+                                                                "node_type": "CharconstNode",
+                                                                "op": "'/'",
+                                                                "data_type": "DATA_CHAR",
+                                                                "line": 11
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "node_type": "Bloco",
+                                                        "line": 11,
+                                                        "children": [
+                                                            {
+                                                                "node_type": "IfNode",
+                                                                "line": 12,
+                                                                "children": [
+                                                                    {
+                                                                        "node_type": "RelOp",
+                                                                        "op": "==",
+                                                                        "data_type": "DATA_INT",
+                                                                        "line": 12,
+                                                                        "children": [
+                                                                            {
+                                                                                "node_type": "IdNode",
+                                                                                "op": "y",
+                                                                                "data_type": "DATA_FLOAT",
+                                                                                "line": 12
+                                                                            },
+                                                                            {
+                                                                                "node_type": "FloatconstNode",
+                                                                                "op": "0.0",
+                                                                                "data_type": "DATA_FLOAT",
+                                                                                "line": 12
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "node_type": "Bloco",
+                                                                        "line": 12,
+                                                                        "children": [
+                                                                            {
+                                                                                "node_type": "ReturnNode",
+                                                                                "line": 13,
+                                                                                "children": [
+                                                                                    {
+                                                                                        "node_type": "FloatconstNode",
+                                                                                        "op": "0.0",
+                                                                                        "data_type": "DATA_FLOAT",
+                                                                                        "line": 13
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "node_type": "ReturnNode",
+                                                                "line": 15,
+                                                                "children": [
+                                                                    {
+                                                                        "node_type": "AritOp",
+                                                                        "op": "/",
+                                                                        "data_type": "DATA_FLOAT",
+                                                                        "line": 15,
+                                                                        "children": [
+                                                                            {
+                                                                                "node_type": "IdNode",
+                                                                                "op": "x",
+                                                                                "data_type": "DATA_FLOAT",
+                                                                                "line": 15
+                                                                            },
+                                                                            {
+                                                                                "node_type": "IdNode",
+                                                                                "op": "y",
+                                                                                "data_type": "DATA_FLOAT",
+                                                                                "line": 15
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "ReturnNode",
+                        "line": 17,
+                        "children": [
+                            {
+                                "node_type": "FloatconstNode",
+                                "op": "0.0",
+                                "data_type": "DATA_FLOAT",
+                                "line": 17
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "main": {
+        "node_type": "FunctionNode",
+        "op": "main",
+        "line": 20,
+        "children": [
+            {
+                "node_type": "Bloco",
+                "line": 20,
+                "children": [
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "data_type": "DATA_FLOAT",
+                        "line": 22,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "a",
+                                "data_type": "DATA_FLOAT",
+                                "line": 22
+                            },
+                            {
+                                "node_type": "FloatconstNode",
+                                "op": "1.8",
+                                "data_type": "DATA_FLOAT",
+                                "line": 22
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "AssignNode",
+                        "op": "=",
+                        "data_type": "DATA_FLOAT",
+                        "line": 23,
+                        "children": [
+                            {
+                                "node_type": "IdNode",
+                                "op": "b",
+                                "data_type": "DATA_FLOAT",
+                                "line": 23
+                            },
+                            {
+                                "node_type": "FloatconstNode",
+                                "op": "7.2",
+                                "data_type": "DATA_FLOAT",
+                                "line": 23
+                            }
+                        ]
+                    },
+                    {
+                        "node_type": "PrintNode",
+                        "op": "\"%f\"",
+                        "line": 24,
+                        "children": [
+                            {
+                                "node_type": "CallNode",
+                                "op": "calculadora",
+                                "data_type": "DATA_FLOAT",
+                                "line": 24,
+                                "children": [
+                                    {
+                                        "node_type": "CharconstNode",
+                                        "op": "'*'",
+                                        "data_type": "DATA_CHAR",
+                                        "line": 24
+                                    },
+                                    {
+                                        "node_type": "IdNode",
+                                        "op": "a",
+                                        "data_type": "DATA_FLOAT",
+                                        "line": 24
+                                    },
+                                    {
+                                        "node_type": "IdNode",
+                                        "op": "b",
+                                        "data_type": "DATA_FLOAT",
+                                        "line": 24
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

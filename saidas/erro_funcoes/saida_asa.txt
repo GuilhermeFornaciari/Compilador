@@ -1,0 +1,43 @@
+
+================================================================================
+ARVORES DE SINTAXE ABSTRATA (ASA)
+================================================================================
+
+ASA da funcao: soma
+FunctionNode [soma]
+└── Bloco
+    └── ReturnNode
+        └── AritOp [+] : DATA_INT
+            ├── IdNode [a] : DATA_INT
+            └── IdNode [b] : DATA_INT
+
+ASA da funcao: log
+FunctionNode [log]
+└── Bloco
+    └── PrintNode ["{}"]
+        └── IdNode [x] : DATA_INT
+
+ASA da funcao: main
+FunctionNode [main]
+└── Bloco
+    ├── AssignNode [=] : DATA_ERROR
+    │   ├── IdNode [r] : DATA_INT
+    │   └── CallNode [naoexiste] : DATA_ERROR
+    │       └── IntconstNode [1] : DATA_INT
+    ├── AssignNode [=] : DATA_ERROR
+    │   ├── IdNode [r] : DATA_INT
+    │   └── AritOp [+] : DATA_ERROR
+    │       ├── CallNode [log] : DATA_ERROR
+    │       │   └── IntconstNode [5] : DATA_INT
+    │       └── IntconstNode [1] : DATA_INT
+    ├── AssignNode [=] : DATA_INT
+    │   ├── IdNode [r] : DATA_INT
+    │   └── CallNode [soma] : DATA_INT
+    │       ├── IntconstNode [1] : DATA_INT
+    │       ├── IntconstNode [2] : DATA_INT
+    │       └── IntconstNode [3] : DATA_INT
+    ├── CallNode [log] : DATA_VOID
+    │   ├── IntconstNode [1] : DATA_INT
+    │   └── IntconstNode [2] : DATA_INT
+    └── ReturnNode
+        └── IdNode [r] : DATA_INT

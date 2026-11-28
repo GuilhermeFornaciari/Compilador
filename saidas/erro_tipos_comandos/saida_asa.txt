@@ -1,0 +1,63 @@
+
+================================================================================
+ARVORES DE SINTAXE ABSTRATA (ASA)
+================================================================================
+
+ASA da funcao: soma
+FunctionNode [soma]
+└── Bloco
+    └── ReturnNode
+        └── AritOp [+] : DATA_INT
+            ├── IdNode [a] : DATA_INT
+            └── IdNode [b] : DATA_INT
+
+ASA da funcao: msg
+FunctionNode [msg]
+└── Bloco
+    └── ReturnNode
+        └── IntconstNode [1] : DATA_INT
+
+ASA da funcao: vazia
+FunctionNode [vazia]
+└── Bloco
+    └── ReturnNode
+        └── IntconstNode [1] : DATA_INT
+
+ASA da funcao: main
+FunctionNode [main]
+└── Bloco
+    ├── AssignNode [=] : DATA_ERROR
+    │   ├── IdNode [i] : DATA_INT
+    │   └── IdNode [f] : DATA_FLOAT
+    ├── AssignNode [=] : DATA_ERROR
+    │   ├── IdNode [f] : DATA_FLOAT
+    │   └── IdNode [c] : DATA_CHAR
+    ├── AssignNode [=] : DATA_ERROR
+    │   ├── IdNode [c] : DATA_CHAR
+    │   └── IntconstNode [2] : DATA_INT
+    ├── AssignNode [=] : DATA_ERROR
+    │   ├── IdNode [k] : DATA_INT
+    │   └── FloatconstNode [2.5] : DATA_FLOAT
+    ├── IfNode
+    │   ├── IdNode [f] : DATA_FLOAT
+    │   └── Bloco
+    │       └── AssignNode [=] : DATA_INT
+    │           ├── IdNode [i] : DATA_INT
+    │           └── IntconstNode [1] : DATA_INT
+    ├── WhileNode
+    │   ├── IdNode [c] : DATA_CHAR
+    │   └── Bloco
+    │       └── AssignNode [=] : DATA_INT
+    │           ├── IdNode [i] : DATA_INT
+    │           └── IntconstNode [2] : DATA_INT
+    ├── AssignNode [=] : DATA_INT
+    │   ├── IdNode [i] : DATA_INT
+    │   └── CallNode [soma] : DATA_INT
+    │       ├── IdNode [i] : DATA_INT
+    │       └── IdNode [f] : DATA_FLOAT
+    ├── AssignNode [=] : DATA_INT
+    │   ├── IdNode [i] : DATA_INT
+    │   └── CallNode [soma] : DATA_INT
+    │       └── IdNode [i] : DATA_INT
+    └── ReturnNode
+        └── IdNode [f] : DATA_FLOAT

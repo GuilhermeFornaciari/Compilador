@@ -1,0 +1,23 @@
+
+================================================================================
+TABELAS DE SIMBOLOS
+================================================================================
+
+Tabela de Simbolos da Funcao: maior
+Tipo de retorno: DATA_INT
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+a               | DATA_INT             | True       | 0          | []
+b               | DATA_INT             | True       | 1          | []
+m               | DATA_INT             | False      | -1         | []
+
+Tabela de Simbolos da Funcao: main
+Tipo de retorno: DATA_VOID
+--------------------------------------------------------------------------------
+NOME            | TIPO (DataTypes)     | EH PARAM?  | POSICAO    | CHAMADAS DE FUNCAO
+--------------------------------------------------------------------------------
+x               | DATA_INT             | False      | -1         | []
+y               | DATA_INT             | False      | -1         | []
+maior           | DATA_INT             | False      | -1         | ["maior(num_args=2, args=['x', 'y'])"]
+println         | DATA_VOID            | False      | -1         | []
